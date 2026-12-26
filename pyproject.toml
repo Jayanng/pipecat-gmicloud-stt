@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pipecat-gmicloud-stt"
+version = "0.1.0"
+description = "Pipecat segmented speech-to-text service for GMI Cloud multimodal models."
+readme = "README.md"
+license = "BSD-2-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Jayanng" }]
+keywords = ["pipecat", "stt", "speech-to-text", "gmi-cloud", "gemini"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "aiohttp>=3.14.4,<4",
+    "loguru~=0.7.3",
+    "pipecat-ai>=1.17,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/Jayanng/pipecat-gmicloud-stt"
+Repository = "https://github.com/Jayanng/pipecat-gmicloud-stt"
+Issues = "https://github.com/Jayanng/pipecat-gmicloud-stt/issues"
+Changelog = "https://github.com/Jayanng/pipecat-gmicloud-stt/blob/Master/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pipecat_gmicloud_stt = ["py.typed"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
